@@ -1,19 +1,23 @@
 import { useState } from 'react'
 import { useAuth } from '../auth/useAuth'
-import { Input } from '@base-ui/react/input'
+import { Input } from '../components/ui/input'
 import { FieldGroup, Field, FieldLabel } from '../components/ui/field'
 
+
 export default function LoginPage() {
-    const {user, loading, login} = useAuth();
+    const {login} = useAuth();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [tryingAuth, setTryingAuth] = useState(false);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        setTryingAuth(true);
         try{
-            await login(email, password);
+            const {error} = await login(email, password);
+            if (error) throw error;
         }catch (err) {
-            if (err.response?.status === 401) {
+            if (err.code === 'invalid_credentials') {
                 alert('Invalid email or password');
             }
             setEmail('');
@@ -60,6 +64,7 @@ export default function LoginPage() {
                 <button
                 type="submit"
                 className="mt-4 w-full bg-emerald-500 text-white py-2 px-4 rounded-md hover:bg-emerald-600 focus:outline-none focus:ring-2 focus:ring-state-900 focus:ring-offset-2"
+                disabled={tryingAuth}
                 >
                 Sign In
                 </button>

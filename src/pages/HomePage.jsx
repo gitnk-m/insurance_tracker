@@ -15,7 +15,7 @@ export default function HomePage() {
                 setData(data);
             }
         }
-        if (user) fetchData();
+        fetchData();
     },[user]);
     return (
         <div>
