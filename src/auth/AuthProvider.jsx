@@ -24,17 +24,22 @@ export const AuthProvider = ({children}) => {
     },[])
 
     const login = async (email, password) => {
-        try{
-            const {data, error} = await supabase.auth.signInWithPassword({email, password});
-            if (error) throw error;
-            setUser(data.user);
-            navigate('/')
-        }catch (error) {
-            console.error('Error logging in:', error.message);
-            setUser(null);
-        }finally {
-            setLoading(false);
-        }
+        const {data, error} = await supabase.auth.signInWithPassword({email, password});
+        if (error) return {error};
+        setUser(data.user);
+        return {error: null};
+        // try{
+        //     const {data, error} = await supabase.auth.signInWithPassword({email, password});
+        //     if (error) return {error};
+        //     setUser(data.user);
+        //     // navigate('/')
+        //     return {error: null};
+        // }catch (error) {
+        //     console.error('Error logging in:', error.message);
+        //     setUser(null);
+        // }finally {
+        //     setLoading(false);
+        // }
     }
 
     const logout = async () =>{

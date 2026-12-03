@@ -1,27 +1,65 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useAuth } from '../auth/useAuth'
 import { Input } from '../components/ui/input'
 import { FieldGroup, Field, FieldLabel } from '../components/ui/field'
-
+import { Navigate } from 'react-router-dom';
+import { supabase } from '../lib/supabaseClient';
 
 export default function LoginPage() {
     const {login} = useAuth();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [tryingAuth, setTryingAuth] = useState(false);
+    const [error, setError] = useState('');
+    const [user, setUser] = useState(null);
+    
+    useEffect(() => {
+        supabase.auth.onAuthStateChange((event, session) => {
+            if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
+                setUser(session.user);
+            }
+            if (event === 'SIGNED_OUT') {
+                setUser(null);
+            }
+            if (error) {
+                alert('Unexpected error occurred. Please try again later.');
+            }
+        })
+    }, [])
+    if (user) return <Navigate to="/" replace />
+
+    // const [userState, setUserState] = useState(null);
+    // useEffect(() => {
+    //     const checkUser = async () => {
+    //         const {data, error} = await supabase.auth.onAuthStateChange((event, session) => {
+    //             console.log('Auth state changed:', event, session);
+    //         })
+    //     }
+    //     checkUser();
+    // }, [])
+
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         setTryingAuth(true);
+
+        setError('');
         try{
             const {error} = await login(email, password);
-            if (error) throw error;
-        }catch (err) {
-            if (err.code === 'invalid_credentials') {
-                alert('Invalid email or password');
+            if (error) {
+                setError(
+                    error.code === 'invalid_credentials'
+                        ? 'Invalid email or password'
+                        : 'Could not sign in. Please try again.'
+                );
+                setPassword('');
+                alert(error.message)
             }
-            setEmail('');
-            setPassword('');
+        }catch{
+            setError('Network error. Check your connection and try again.');
+            alert(error.message)
+        }finally{
+            setTryingAuth(false);
         }
     }
     return (
