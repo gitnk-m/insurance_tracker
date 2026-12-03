@@ -1,0 +1,69 @@
+import { useState } from 'react'
+import { useAuth } from '../auth/useAuth'
+import { Input } from '@base-ui/react/input'
+import { FieldGroup, Field, FieldLabel } from '../components/ui/field'
+
+export default function LoginPage() {
+    const {user, loading, login} = useAuth();
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        try{
+            await login(email, password);
+        }catch (err) {
+            if (err.response?.status === 401) {
+                alert('Invalid email or password');
+            }
+            setEmail('');
+            setPassword('');
+        }
+    }
+    return (
+        <div className="bg-emerald-200 h-screen w-screen flex flex-col items-center justify-center">
+            <h1 className="text-2xl font-bold text-emerald-800">INSURANCE TRACKER</h1>
+            <form 
+                className="mt-4 min-w-[300px] max-w-[400px] w-full bg-emerald-100 p-6 rounded-lg shadow-md"
+                onSubmit={handleSubmit}
+                >
+                <FieldGroup>
+                <Field>
+                    <FieldLabel className="mb-1.5 font-medium text-xl" htmlFor="email">
+                    Email
+                    </FieldLabel>
+                    <Input
+                    className="w-full border border-emerald-500 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-state-900 focus:border-emerald-500"
+                    id="email"
+                    name="email"
+                    type="email"
+                    placeholder="user@domain.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    />
+                </Field>
+                <Field>
+                    <FieldLabel className="mb-1.5 font-medium text-xl" htmlFor="password">
+                    Password
+                    </FieldLabel>
+                    <Input
+                    className="w-full border border-emerald-500 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-state-900 focus:border-emerald-500"
+                    id="password"
+                    name="password"
+                    type="password"
+                    placeholder="••••••••"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    />
+                </Field>
+                </FieldGroup>
+                <button
+                type="submit"
+                className="mt-4 w-full bg-emerald-500 text-white py-2 px-4 rounded-md hover:bg-emerald-600 focus:outline-none focus:ring-2 focus:ring-state-900 focus:ring-offset-2"
+                >
+                Sign In
+                </button>
+            </form>
+        </div>
+    )
+}
