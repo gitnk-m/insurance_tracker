@@ -17,7 +17,6 @@ export const AuthProvider = ({children}) => {
     const login = async (email, password) => {
         const {data, error} = await supabase.auth.signInWithPassword({email, password});
         if (error) return {error};
-        setUser(data.user);
         return {error: null};
     }
 
@@ -25,7 +24,6 @@ export const AuthProvider = ({children}) => {
         try {
             const {error} = await supabase.auth.signOut()
             if (error) throw error;
-            setUser(null);
         }catch (error) {
             console.error('Error logging out:', error.message);
         }

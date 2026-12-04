@@ -1,9 +1,8 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useAuth } from '../auth/useAuth'
 import { Input } from '../components/ui/input'
 import { FieldGroup, Field, FieldLabel } from '../components/ui/field'
 import { Navigate } from 'react-router-dom';
-import { supabase } from '../lib/supabaseClient';
 
 export default function LoginPage() {
     const {user, login} = useAuth();
@@ -28,10 +27,9 @@ export default function LoginPage() {
                         : 'Could not sign in. Please try again.'
                 );
                 setPassword('');
-                // alert(error.code)
             }
         }catch{
-            // alert('An unexpected error occurred. Please try again.');
+            setError('An unexpected error occurred. Please try again.');
         }finally{
             setTryingAuth(false);
         }
@@ -57,6 +55,7 @@ export default function LoginPage() {
                     placeholder="user@domain.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
+                    required
                     />
                 </Field>
                 <Field>
@@ -71,6 +70,7 @@ export default function LoginPage() {
                     placeholder="••••••••"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
+                    required
                     />
                 </Field>
                 </FieldGroup>
@@ -79,7 +79,7 @@ export default function LoginPage() {
                 className="mt-4 w-full bg-emerald-500 text-white py-2 px-4 rounded-md hover:bg-emerald-600 focus:outline-none focus:ring-2 focus:ring-state-900 focus:ring-offset-2"
                 disabled={tryingAuth}
                 >
-                Sign In
+                {tryingAuth ? 'Signing In...' : 'Sign In'}
                 </button>
             </form>
             {error && <p className="mt-4 text-red-500">{error}</p>}
