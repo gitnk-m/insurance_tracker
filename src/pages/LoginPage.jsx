@@ -6,38 +6,13 @@ import { Navigate } from 'react-router-dom';
 import { supabase } from '../lib/supabaseClient';
 
 export default function LoginPage() {
-    const {login} = useAuth();
+    const {user, login} = useAuth();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [tryingAuth, setTryingAuth] = useState(false);
     const [error, setError] = useState('');
-    const [user, setUser] = useState(null);
     
-    useEffect(() => {
-        supabase.auth.onAuthStateChange((event, session) => {
-            if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
-                setUser(session.user);
-            }
-            if (event === 'SIGNED_OUT') {
-                setUser(null);
-            }
-            if (error) {
-                alert('Unexpected error occurred. Please try again later.');
-            }
-        })
-    }, [])
     if (user) return <Navigate to="/" replace />
-
-    // const [userState, setUserState] = useState(null);
-    // useEffect(() => {
-    //     const checkUser = async () => {
-    //         const {data, error} = await supabase.auth.onAuthStateChange((event, session) => {
-    //             console.log('Auth state changed:', event, session);
-    //         })
-    //     }
-    //     checkUser();
-    // }, [])
-
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -53,15 +28,15 @@ export default function LoginPage() {
                         : 'Could not sign in. Please try again.'
                 );
                 setPassword('');
-                alert(error.message)
+                // alert(error.code)
             }
         }catch{
-            setError('Network error. Check your connection and try again.');
-            alert(error.message)
+            // alert('An unexpected error occurred. Please try again.');
         }finally{
             setTryingAuth(false);
         }
     }
+    
     return (
         <div className="bg-emerald-200 h-screen w-screen flex flex-col items-center justify-center">
             <h1 className="text-2xl font-bold text-emerald-800">INSURANCE TRACKER</h1>
@@ -107,6 +82,7 @@ export default function LoginPage() {
                 Sign In
                 </button>
             </form>
+            {error && <p className="mt-4 text-red-500">{error}</p>}
         </div>
     )
 }
