@@ -1,23 +1,18 @@
 import './App.css'
 import { Route, Routes } from 'react-router-dom'
-import LoginPage from './pages/LoginPage'
-import ProtectedRoute from './auth/ProtectedRoute'
-import AppLayout from './pages/AppLayout'
-import FollowUps from './pages/followups'
-import Policies from './pages/policies'
-import Imports from './pages/imports'
-import Settings from './pages/Settings'
-import Dashboard from './pages/Dashboard'
+import LoginPage from './pages/LoginPage.jsx'
+import ProtectedRoute from './auth/ProtectedRoute.jsx'
+import AppLayout from './pages/AppLayout.jsx'
+import FollowUps from './pages/followups.jsx'
+import Policies from './pages/policies.jsx'
+import Imports from './pages/imports.jsx'
+import Settings from './pages/Settings.jsx'
+import Dashboard from './pages/Dashboard.jsx'
 
 function App() {
   return (
     <Routes>
       <Route path="/login" element={<LoginPage />} />
-      {/* <Route path="/" element={
-        <ProtectedRoute state={{from:location}}>
-          <AppLayout/>
-        </ProtectedRoute>
-      } /> */}
       <Route path='/' element={<ProtectedRoute/>}>
         <Route element={<AppLayout/>}>
           <Route index element={<Dashboard/>}/>
