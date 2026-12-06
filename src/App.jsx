@@ -1,13 +1,14 @@
 import './App.css'
 import { Route, Routes } from 'react-router-dom'
-import LoginPage from './pages/LoginPage.jsx'
-import ProtectedRoute from './auth/ProtectedRoute.jsx'
-import AppLayout from './pages/AppLayout.jsx'
-import FollowUps from './pages/followups.jsx'
-import Policies from './pages/policies.jsx'
-import Imports from './pages/imports.jsx'
-import Settings from './pages/Settings.jsx'
-import Dashboard from './pages/Dashboard.jsx'
+import LoginPage from './pages/LoginPage'
+import ProtectedRoute from './auth/ProtectedRoute'
+import AppLayout from './pages/AppLayout'
+import FollowUps from './pages/Followups'
+import Policies from './pages/Policies'
+import Imports from './pages/Imports'
+import Settings from './pages/Settings'
+import Dashboard from './pages/Dashboard'
+import PolicyForm from './pages/PolicyForm'
 
 function App() {
   return (
@@ -20,6 +21,8 @@ function App() {
           <Route path='policies' element={<Policies/>}/>
           <Route path='import' element={<Imports/>}/>
           <Route path='settings' element={<Settings/>}/>
+
+          <Route path='policies/form' element={<PolicyForm/>}/>
         </Route>
       </Route>
     </Routes>

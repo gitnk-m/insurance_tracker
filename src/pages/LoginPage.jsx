@@ -75,9 +75,9 @@ export default function LoginPage() {
                 </Field>
                 </FieldGroup>
                 <button
-                type="submit"
-                className="mt-4 w-full bg-emerald-500 text-white py-2 px-4 rounded-md hover:bg-emerald-600 focus:outline-none focus:ring-2 focus:ring-state-900 focus:ring-offset-2"
-                disabled={tryingAuth}
+                    type="submit"
+                    className="mt-4 w-full bg-emerald-500 text-white py-2 px-4 rounded-md hover:bg-emerald-600 focus:outline-none focus:ring-2 focus:ring-state-900 focus:ring-offset-2"
+                    disabled={tryingAuth}
                 >
                 {tryingAuth ? 'Signing In...' : 'Sign In'}
                 </button>
