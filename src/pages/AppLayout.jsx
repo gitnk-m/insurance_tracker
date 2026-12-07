@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
 import { useAuth } from "../auth/useAuth";
-import TopBar from "@/components/TobBar";
+import TopBar from "@/components/TopBar";
 
 const NAV_ITEMS = [
     {to:"/", label:"Dashboard", end:true},
