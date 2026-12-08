@@ -1,9 +1,9 @@
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { VEHICLE_TYPES } from "@/assets/policyFields";
-import { POLICY_TYPES } from "@/assets/policyFields";
+import { VEHICLE_TYPES } from "@/config/policyFields";
+import { POLICY_TYPES } from "@/config/policyFields";
 import { format } from "date-fns";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
@@ -24,8 +24,10 @@ export default function PolicyForm(){
         policy_no:"",
         insurer:"",
         policy_type:"comprehensive",
-        od_start_date:"",
-        tp_start_date:"",
+        od_start_date:null,
+        tp_start_date:null,
+        od_expiry_date:null,
+        tp_expiry_date:null,
         premium:"",
         idv:"",
         notes:""
@@ -53,6 +55,19 @@ export default function PolicyForm(){
         e.preventDefault();
 
     }
+
+    useEffect(()=>{
+        setPolicyFields((prev)=>({
+            ...prev,
+            od_start_date:null,
+            od_expiry_date:null,
+            tp_start_date:null,
+            tp_expiry_date:null
+        }))
+    },[
+        policyFields.policy_type
+    ])
+
     return(
         <div className="h-full w-full flex flex-col items-center justify-start px-2">
             
@@ -60,6 +75,7 @@ export default function PolicyForm(){
                 // className="w-full flex flex-col p-2 gap-2">
                 className="w-full"
                 onSubmit={formSubmit}>
+{/* Page Title */}
                 <section
                 className="w-full row p-4 my-4">
                     <h2
@@ -67,15 +83,18 @@ export default function PolicyForm(){
                         Add Insurance Details
                     </h2>
                 </section>
+{/* Section Forms */}
                 <section 
-                className="w-full flex flex-row p-2 gap-2">
+                className="w-full flex flex-col p-2 gap-2">
+{/* Personal */}
                     <FieldGroup 
-                        // className="bg-emerald-300 p-4 rounded-xl grid grid-cols-4 gap-4">
-                        className="bg-emerald-300 p-4 rounded-xl grid grid-cols-2 gap-4">
+                        className="bg-emerald-300 p-4 rounded-xl grid grid-cols-4 gap-4">
+{/* Name */}
                         <Field 
                             className={inputStyleContainer} >
                             <FieldLabel 
-                            className="text-emerald-950">
+                            className="text-emerald-950"
+                            htmlFor="insured_name">
                                 Insured Name*
                             </FieldLabel>
                             <Input
@@ -89,11 +108,13 @@ export default function PolicyForm(){
                                 className={inputStyle}
                             />
                         </Field>
+{/* Phone Number */}
                         <Field
                         className={inputStyleContainer} 
                         >
                             <FieldLabel 
-                            className="text-emerald-950">
+                            className="text-emerald-950"
+                            htmlFor="phone">
                                 Phone Number*
                             </FieldLabel>
                             <Input
@@ -107,7 +128,8 @@ export default function PolicyForm(){
                                 className={inputStyle}
                             />
                         </Field>
-                        <Field 
+{/* Email */}
+                        {/* <Field 
                         className={inputStyleContainer}>
                             <FieldLabel 
                             className="text-emerald-950">
@@ -122,12 +144,14 @@ export default function PolicyForm(){
                                 onChange={onFieldChange}
                                 className={inputStyle}
                             />
-                        </Field>
+                        </Field> */}
+{/* Registration Number */}
                         <Field 
                         className={inputStyleContainer}>
                             <FieldLabel 
-                            className="text-emerald-950">
-                                Registration Number
+                            className="text-emerald-950"
+                            htmlFor='reg_no'>
+                                Registration Number*
                             </FieldLabel>
                             <Input
                                 id="reg_no"
@@ -137,15 +161,19 @@ export default function PolicyForm(){
                                 value={policyFields.reg_no}
                                 onChange={onFieldChange}
                                 className={inputStyle}
+                                required
                             />
                         </Field>
+{/* Vehicle Type */}
                         <Field 
                         className={inputStyleContainer}>
                             <FieldLabel 
-                            className="text-emerald-950">
+                            className="text-emerald-950"
+                            htmlFor="vehicle_type">
                                 Vehicle Type
                             </FieldLabel>
                             <Select 
+                                id="vehicle_type"
                                 items={VEHICLE_TYPES} 
                                 value={policyFields.vehicle_type}
                                 onValueChange={(value)=>onSelectChange("vehicle_type", value)}
@@ -166,10 +194,12 @@ export default function PolicyForm(){
                                 </SelectContent>
                             </Select>
                         </Field>
+{/* Make and Model */}
                         <Field 
                         className={inputStyleContainer}>
                             <FieldLabel 
-                            className="text-emerald-950">
+                            className="text-emerald-950"
+                            htmlFor="make_model">
                                 Make and Model
                             </FieldLabel>
                             <Input
@@ -182,14 +212,13 @@ export default function PolicyForm(){
                                 className={inputStyle}
                             />
                         </Field>
-                    </FieldGroup>
-                    <FieldGroup 
-                        className="bg-emerald-300 p-4 rounded-xl grid grid-cols-2 gap-4">
+{/* Policy Number */}
                         <Field 
                         className={inputStyleContainer}>
                             <FieldLabel 
-                            className="text-emerald-950">
-                                Policy Number
+                            className="text-emerald-950"
+                            htmlFor="policy_no">
+                                Policy Number*
                             </FieldLabel>
                             <Input
                                 id="policy_no"
@@ -199,13 +228,16 @@ export default function PolicyForm(){
                                 value={policyFields.policy_no}
                                 onChange={onFieldChange}
                                 className={inputStyle}
+                                required
                             />
                         </Field>
+{/* Insurer Name */}
                         <Field 
                         className={inputStyleContainer}>
                             <FieldLabel 
-                            className="text-emerald-950">
-                                Insurer Name
+                            className="text-emerald-950"
+                            htmlFor="insurer">
+                                Insurer Name*
                             </FieldLabel>
                             <Input
                                 id="insurer"
@@ -215,15 +247,19 @@ export default function PolicyForm(){
                                 value={policyFields.insurer}
                                 onChange={onFieldChange}
                                 className={inputStyle}
+                                required
                             />
                         </Field>
+{/* Policy Type */}
                         <Field 
                         className={inputStyleContainer}>
                             <FieldLabel 
-                            className="text-emerald-950">
+                            className="text-emerald-950"
+                            htmlFor="policy_type">
                                 Policy Type
                             </FieldLabel>
                             <Select 
+                                id="policy_type"
                                 items={POLICY_TYPES} 
                                 value={policyFields.policy_type}
                                 onValueChange={(value)=>onSelectChange("policy_type", value)}
@@ -244,6 +280,9 @@ export default function PolicyForm(){
                                 </SelectContent>
                             </Select>
                         </Field>
+                    </FieldGroup>
+                    <FieldGroup 
+                        className="bg-emerald-300 p-4 rounded-xl grid grid-cols-4 gap-4">
                         {/* <Field 
                         className={inputStyle}>
                             <FieldLabel 
@@ -260,16 +299,17 @@ export default function PolicyForm(){
                                 className={inputStyle}
                             />
                         </Field> */}
+{/* OD Dates */}
                         <Field
                         className={inputStyleContainer}>
-                            <FieldLabel htmlFor="date-picker-simple">Own Damage Start Date</FieldLabel>
+                            <FieldLabel htmlFor="date-picker-od_start_date">Own Damage Start Date</FieldLabel>
                             <Popover>
                                 <PopoverTrigger 
                                     disabled = {policyFields.policy_type === "third_party"}
                                     render={
                                         <Button 
                                         variant="outline" 
-                                        id="date-picker-simple" 
+                                        id="date-picker-od_start_date" 
                                         className="justify-start font-normal bg-emerald-200 hover:bg-emerald-200"
                                         disabled = {policyFields.policy_type === "third_party"}>
                                             {policyFields.od_start_date ? 
@@ -290,7 +330,36 @@ export default function PolicyForm(){
                         </Field>
                         <Field
                         className={inputStyleContainer}>
-                            <FieldLabel htmlFor="date-picker-simple">Third Party Start Date</FieldLabel>
+                            <FieldLabel htmlFor="date-picker-od_expiry_date">Own Damage Expiry Date</FieldLabel>
+                            <Popover>
+                                <PopoverTrigger 
+                                    disabled = {policyFields.policy_type === "third_party"}
+                                    render={
+                                        <Button 
+                                        variant="outline" 
+                                        id="date-picker-od_expiry_date" 
+                                        className="justify-start font-normal bg-emerald-200 hover:bg-emerald-200"
+                                        disabled = {policyFields.policy_type === "third_party"}>
+                                            {policyFields.od_expiry_date ? 
+                                            format(policyFields.od_expiry_date, "PPP") 
+                                            : 
+                                            <span>Pick a date</span>}
+                                        </Button>} />
+                                <PopoverContent 
+                                    className="w-auto p-0" align="start">
+                                    <Calendar
+                                        mode="single"
+                                        selected={policyFields.od_expiry_date}
+                                        onSelect={(value)=>onSelectChange("od_expiry_date", value)}
+                                        defaultMonth={policyFields.od_expiry_date}
+                                    />
+                                </PopoverContent>
+                            </Popover>
+                        </Field>
+{/* TP Dates */}
+                        <Field
+                        className={inputStyleContainer}>
+                            <FieldLabel htmlFor="date-picker-tp_start_date">Third Party Start Date</FieldLabel>
                             <Popover>
                                 <PopoverTrigger 
                                     disabled = {policyFields.policy_type === "own_damage"}
@@ -300,8 +369,8 @@ export default function PolicyForm(){
                                         id="date-picker-simple" 
                                         className="justify-start font-normal bg-emerald-200 hover:bg-emerald-200"
                                         disabled = {policyFields.policy_type === "own_damage"}>
-                                            {policyFields.od_start_date ? 
-                                            format(policyFields.od_start_date, "PPP") 
+                                            {policyFields.tp_start_date ? 
+                                            format(policyFields.tp_start_date, "PPP") 
                                             : 
                                             <span>Pick a date</span>}
                                         </Button>} />
@@ -309,13 +378,42 @@ export default function PolicyForm(){
                                     className="w-auto p-0" align="start">
                                     <Calendar
                                         mode="single"
-                                        selected={policyFields.od_start_date}
-                                        onSelect={(value)=>onSelectChange("od_start_date", value)}
-                                        defaultMonth={policyFields.od_start_date}
+                                        selected={policyFields.tp_start_date}
+                                        onSelect={(value)=>onSelectChange("tp_start_date", value)}
+                                        defaultMonth={policyFields.tp_start_date}
                                     />
                                 </PopoverContent>
                             </Popover>
                         </Field>
+                        <Field
+                        className={inputStyleContainer}>
+                            <FieldLabel htmlFor="date-picker-tp_expiry_date">Third Party Expiry Date</FieldLabel>
+                            <Popover>
+                                <PopoverTrigger 
+                                    disabled = {policyFields.policy_type === "own_damage"}
+                                    render={
+                                        <Button 
+                                        variant="outline" 
+                                        id="date-picker-tp_expiry_date" 
+                                        className="justify-start font-normal bg-emerald-200 hover:bg-emerald-200"
+                                        disabled = {policyFields.policy_type === "own_damage"}>
+                                            {policyFields.tp_expiry_date ? 
+                                            format(policyFields.tp_expiry_date, "PPP") 
+                                            : 
+                                            <span>Pick a date</span>}
+                                        </Button>} />
+                                <PopoverContent 
+                                    className="w-auto p-0" align="start">
+                                    <Calendar
+                                        mode="single"
+                                        selected={policyFields.tp_expiry_date}
+                                        onSelect={(value)=>onSelectChange("tp_expiry_date", value)}
+                                        defaultMonth={policyFields.tp_expiry_date}
+                                    />
+                                </PopoverContent>
+                            </Popover>
+                        </Field>
+                        
                     </FieldGroup>
                 </section>
                 <section

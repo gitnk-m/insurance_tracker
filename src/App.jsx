@@ -9,6 +9,7 @@ import Imports from './pages/Imports'
 import Settings from './pages/Settings'
 import Dashboard from './pages/Dashboard'
 import PolicyForm from './pages/PolicyForm'
+import Spinner from './components/Loading'
 
 function App() {
   return (
@@ -22,9 +23,10 @@ function App() {
           <Route path='import' element={<Imports/>}/>
           <Route path='settings' element={<Settings/>}/>
 
-          <Route path='policies/form' element={<PolicyForm/>}/>
+          <Route path='policies/new' element={<PolicyForm/>}/>
         </Route>
       </Route>
+      {/* <Route path='loading' element={<div className='w-screen h-screen'><Spinner/></div>}/> */}
     </Routes>
   )
 }
