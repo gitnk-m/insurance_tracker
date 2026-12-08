@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { NavLink, useLocation } from "react-router-dom";
 
-const location = useLocation()
+
 const SEARCHFIELDITEMS = [
         {label:"Insured Name", value:"insured_name"},
         {label:"Phone", value:"phone"},
@@ -14,6 +14,7 @@ const SEARCHFIELDITEMS = [
     ]
 
 const TopBarButton = () => {
+        const location = useLocation()
         const path = location.pathname.split("/")[1]
         const pageLinks ={
             policies:[{

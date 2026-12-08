@@ -1,3 +1,4 @@
+import { supabase } from "@/lib/supabaseClient";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { useEffect, useState } from "react";
@@ -12,6 +13,8 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { buildPayload } from "@/config/buildPayload";
+import { validate } from "@/config/validate";
 
 export default function PolicyForm(){
     const [policyFields, setPolicyFields] = useState({
@@ -32,6 +35,9 @@ export default function PolicyForm(){
         idv:"",
         notes:""
     })
+    const [errors, setErrors] = useState({});
+    const [saving, setSaving] = useState(false);
+
     const inputStyle = "bg-emerald-200 w-[280px] border-emerald-600"
     const inputStyleContainer = "bg-emerald-300 w-[280px] border-emerald-600"
 
@@ -44,16 +50,31 @@ export default function PolicyForm(){
     }
 
     const onSelectChange = (name, value) =>{
-        console.log(name, value)
         setPolicyFields((prev)=>({
             ...prev,
             [name]:value,
         }));
     }
 
-    const formSubmit = (e) =>{
+    const formSubmit = async(e) =>{
         e.preventDefault();
+        const payload = buildPayload(policyFields);
+        const errs = validate(payload);
+        setErrors(errs);
+        if (Object.keys(errs).length > 0) return;
 
+        setSaving(true);
+        try {
+            const { error } = await supabase.from('policies').insert(payload);
+            if (error) {
+                if (error.code === '23505') setErrors({ policy_no: 'This policy number already exists' });
+                else setErrors({ form: error.message });
+                return;
+            }
+            // navigate('/policies');
+        } finally {
+            setSaving(false);
+        }
     }
 
     useEffect(()=>{
@@ -292,7 +313,7 @@ export default function PolicyForm(){
                             <Input
                                 id="insurer"
                                 name="insurer"
-                                type="text"
+                                type="email"
                                 placeholder="United"
                                 value={policyFields.insurer}
                                 onChange={onFieldChange}
@@ -321,6 +342,9 @@ export default function PolicyForm(){
                                     className="w-auto p-0" align="start">
                                     <Calendar
                                         mode="single"
+                                        captionLayout="dropdown"
+                                        startMonth={new Date(2015, 0)}
+                                        endMonth={new Date(2035, 11)} 
                                         selected={policyFields.od_start_date}
                                         onSelect={(value)=>onSelectChange("od_start_date", value)}
                                         defaultMonth={policyFields.od_start_date}
@@ -366,7 +390,7 @@ export default function PolicyForm(){
                                     render={
                                         <Button 
                                         variant="outline" 
-                                        id="date-picker-simple" 
+                                        id="date-picker-tp_start_date" 
                                         className="justify-start font-normal bg-emerald-200 hover:bg-emerald-200"
                                         disabled = {policyFields.policy_type === "own_damage"}>
                                             {policyFields.tp_start_date ? 
@@ -421,6 +445,7 @@ export default function PolicyForm(){
                     <FieldGroup 
                     // className="bg-emerald-300 p-4 rounded-xl grid grid-cols-4 gap-4">
                     className="bg-emerald-300 p-4 rounded-xl grid grid-cols-3 gap-4">
+{/* Premium Amount */}
                         <Field 
                         className={inputStyleContainer}>
                             <FieldLabel 
@@ -430,13 +455,14 @@ export default function PolicyForm(){
                             <Input
                                 id="premium"
                                 name="premium"
-                                type="text"
+                                type="decimal"
                                 placeholder="1234"
                                 value={policyFields.premium}
                                 onChange={onFieldChange}
                                 className={inputStyle}
                             />
                         </Field>
+{/* IDV */}
                         <Field 
                         className={inputStyleContainer}>
                             <FieldLabel 
@@ -446,13 +472,14 @@ export default function PolicyForm(){
                             <Input
                                 id="idv"
                                 name="idv"
-                                type="text"
+                                type="decimal"
                                 placeholder="12345"
                                 value={policyFields.idv}
                                 onChange={onFieldChange}
                                 className={inputStyle}
                             />
                         </Field>
+{/* Notes */}
                         <Field 
                         className={inputStyleContainer}>
                             <FieldLabel 
@@ -474,6 +501,7 @@ export default function PolicyForm(){
                 <section
                 className="w-full p-2 flex justify-end mt-4">
                     <Button
+                    type="submit"
                     className="w-30 bg-emerald-700 text-emerald-100 hover:bg-emerald-500 hover:text-emerald-950">
                         Submit
                     </Button>
