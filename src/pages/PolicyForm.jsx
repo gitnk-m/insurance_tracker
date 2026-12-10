@@ -35,7 +35,7 @@ export default function PolicyForm(){
         idv:"",
         notes:""
     })
-    const [errors, setErrors] = useState({});
+    const [errors, setErrors] = useState("");
     const [saving, setSaving] = useState(false);
 
     const inputStyle = "bg-emerald-200 w-[280px] border-emerald-600"
@@ -69,9 +69,9 @@ export default function PolicyForm(){
             if (error) {
                 if (error.code === '23505') setErrors({ policy_no: 'This policy number already exists' });
                 else setErrors({ form: error.message });
-                return;
+                return; 
             }
-            // navigate('/policies');
+            navigate('/policies');
         } finally {
             setSaving(false);
         }
@@ -89,9 +89,12 @@ export default function PolicyForm(){
         policyFields.policy_type
     ])
 
+    useEffect(()=>{
+        console.log(errors)
+    },[errors])
+
     return(
-        <div className="h-full w-full flex flex-col items-center justify-start px-2">
-            
+        <div className="h-full w-full flex flex-col items-center justify-start px-2">      
             <form 
                 // className="w-full flex flex-col p-2 gap-2">
                 className="w-full"
@@ -128,6 +131,7 @@ export default function PolicyForm(){
                                 required
                                 className={inputStyle}
                             />
+                            {errors.insured_name && <p className="text-sm text-red-600">{errors.insured_name}</p>}
                         </Field>
 {/* Phone Number */}
                         <Field
@@ -148,6 +152,7 @@ export default function PolicyForm(){
                                 required
                                 className={inputStyle}
                             />
+                            {errors.phone && <p className="text-sm text-red-600">{errors.phone}</p>}
                         </Field>
 {/* Email */}
                         {/* <Field 
@@ -184,6 +189,7 @@ export default function PolicyForm(){
                                 className={inputStyle}
                                 required
                             />
+                            {errors.reg_no && <p className="text-sm text-red-600">{errors.reg_no}</p>}
                         </Field>
 {/* Vehicle Type */}
                         <Field 
@@ -302,24 +308,9 @@ export default function PolicyForm(){
                             </Select>
                         </Field>
                     </FieldGroup>
+{/* Dates */}
                     <FieldGroup 
-                        className="bg-emerald-300 p-4 rounded-xl grid grid-cols-4 gap-4">
-                        {/* <Field 
-                        className={inputStyle}>
-                            <FieldLabel 
-                            className="text-emerald-950">
-                                Insurer Name
-                            </FieldLabel>
-                            <Input
-                                id="insurer"
-                                name="insurer"
-                                type="email"
-                                placeholder="United"
-                                value={policyFields.insurer}
-                                onChange={onFieldChange}
-                                className={inputStyle}
-                            />
-                        </Field> */}
+                        className="bg-emerald-300 p-4 rounded-xl grid grid-cols-4 gap-4">                        
 {/* OD Dates */}
                         <Field
                         className={inputStyleContainer}>
@@ -437,7 +428,6 @@ export default function PolicyForm(){
                                 </PopoverContent>
                             </Popover>
                         </Field>
-                        
                     </FieldGroup>
                 </section>
                 <section
@@ -455,7 +445,8 @@ export default function PolicyForm(){
                             <Input
                                 id="premium"
                                 name="premium"
-                                type="decimal"
+                                type="text"
+                                inputMode="decimal"
                                 placeholder="1234"
                                 value={policyFields.premium}
                                 onChange={onFieldChange}
@@ -472,7 +463,8 @@ export default function PolicyForm(){
                             <Input
                                 id="idv"
                                 name="idv"
-                                type="decimal"
+                                type="text"
+                                inputMode="decimal"
                                 placeholder="12345"
                                 value={policyFields.idv}
                                 onChange={onFieldChange}
@@ -505,6 +497,10 @@ export default function PolicyForm(){
                     className="w-30 bg-emerald-700 text-emerald-100 hover:bg-emerald-500 hover:text-emerald-950">
                         Submit
                     </Button>
+                </section>
+                <section
+                className="w-full p-2 flex justify-end">
+                    {errors && <p className="text-sm text-red-600">Please fill all required fields</p>}
                 </section>
             </form>
         </div>
