@@ -3,7 +3,7 @@ import { ButtonGroup } from "@/components/ui/button-group";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { NavLink, useLocation } from "react-router-dom";
+import { TopBarButton } from "./NavButtons";
 
 
 const SEARCHFIELDITEMS = [
@@ -13,41 +13,7 @@ const SEARCHFIELDITEMS = [
         {label:"Policy No.", value:"policy_no"},
     ]
 
-const TopBarButton = () => {
-        const location = useLocation()
-        const path = location.pathname.split("/")[1]
-        const pageLinks ={
-            policies:[{
-                to:"/policies/new",
-                label:"Add Policy"
-            }]
-        }
 
-
-        if (path==="policies"){
-            return(
-                <nav className="h-full mr-32">
-                    <ul className="flex h-full gap-x-[8px]">
-                        {pageLinks[path].map(item => <li key={item.to}>
-                            <Button
-                                render={<NavLink 
-                                    to={item.to}/>}
-                                className="w-30 bg-emerald-200 text-emerald-950 hover:bg-emerald-950 hover:text-white"
-                            >
-                                {item.label}
-                                {/* <NavLink 
-                                    to={item.to}
-                                    className=""
-                                    >
-                                    {item.label}
-                                </NavLink> */}
-                            </Button>
-                        </li>)}
-                    </ul>
-                </nav>
-            )
-        }
-    }
 
 export default function TopBar(){
     const [searchField, setSearchField] = useState("policy_no")

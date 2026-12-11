@@ -15,8 +15,10 @@ import {
 } from "@/components/ui/popover";
 import { buildPayload } from "@/config/buildPayload";
 import { validate } from "@/config/validate";
+import { useNavigate } from "react-router-dom";
 
 export default function PolicyForm(){
+    const navigate = useNavigate()
     const [policyFields, setPolicyFields] = useState({
         insured_name:"",
         phone:"",
@@ -58,12 +60,11 @@ export default function PolicyForm(){
 
     const formSubmit = async(e) =>{
         e.preventDefault();
+        setSaving(true)
         const payload = buildPayload(policyFields);
         const errs = validate(payload);
         setErrors(errs);
         if (Object.keys(errs).length > 0) return;
-
-        setSaving(true);
         try {
             const { error } = await supabase.from('policies').insert(payload);
             if (error) {
@@ -493,14 +494,17 @@ export default function PolicyForm(){
                 <section
                 className="w-full p-2 flex justify-end mt-4">
                     <Button
-                    type="submit"
-                    className="w-30 bg-emerald-700 text-emerald-100 hover:bg-emerald-500 hover:text-emerald-950">
+                        type="submit"
+                        className="w-30 bg-emerald-700 text-emerald-100 hover:bg-emerald-500 hover:text-emerald-950"
+                        disabled={saving}
+                    >
                         Submit
                     </Button>
                 </section>
                 <section
                 className="w-full p-2 flex justify-end">
-                    {errors && <p className="text-sm text-red-600">Please fill all required fields</p>}
+                    {/* {errors && <p className="text-sm text-red-600">Please fill all required fields</p>} */}
+                    {Object.keys(errors).length > 0 && <p className="text-sm text-red-600">Please fill all required fields</p>}
                 </section>
             </form>
         </div>

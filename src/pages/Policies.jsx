@@ -1,21 +1,18 @@
 import Spinner from "@/components/Loading";
-import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { AddPolicy } from "@/components/NavButtons";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { optionLabel, POLICY_STATUSES, POLICY_TYPES } from "@/config/policyFields";
 import { supabase } from "@/lib/supabaseClient";
-import { SortAsc } from "lucide-react";
+import { format, parseISO,  } from "date-fns";
 import { useEffect, useState } from "react";
 
 export default function Policies() {
     const [policies, setPolicies] = useState();
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState(null)
     useEffect(()=>{
         const fetchData = async() =>{
             try{
-                // const {data, error} = await supabase
-                //                         .from("policies")
-                //                         .select(
-                //                             "insured_name, phone, reg_no, policy_no, insurer, policy_type, due_date, due_cover, days_left: status"
-                //                         )
-                //                         .order("due_date", {ascending:true})
-                //                         .eq("status","active")
                 const {data, error} = await supabase
                                         .from("v_policy_list")
                                         .select("*")
@@ -24,12 +21,23 @@ export default function Policies() {
                 if (error) throw error
                 setPolicies(data)
             }catch(error){
-                console.log(error)
+                setError(error)
+            }finally{
+                setLoading(false)
             }
         }
         fetchData()
     },[])
-    if (!policies) return <Spinner/> 
+    if (loading) return <Spinner/> 
+    if (!policies.length) {
+        return(
+        <div className="w-full h-full flex flex-col items-center justify-center">
+            <p>No Policies Yet</p>
+            <AddPolicy/>
+        </div>
+    )}
+    if (error) return <p className="w-full h-full flex items-center justify-center">Something went wrong. Try again after sometime.</p>
+
     return (
         <div className="h-full flex flex-col items-center justify-start">
 {/* Page Title */}
@@ -52,7 +60,7 @@ export default function Policies() {
                             <TableHead>Insurer</TableHead>
                             <TableHead>Policy Type</TableHead>
                             <TableHead>Due Date</TableHead>
-                            <TableHead>Due Over</TableHead>
+                            <TableHead>Due Cover</TableHead>
                             <TableHead>Days Left</TableHead>
                             <TableHead>Status</TableHead>
                         </TableRow>
@@ -65,11 +73,12 @@ export default function Policies() {
                                 <TableCell className="w-[90px]">{item.reg_no}</TableCell>
                                 <TableCell className="w-[140px]">{item.policy_no}</TableCell>
                                 <TableCell className="w-[90px]">{item.insurer}</TableCell>
-                                <TableCell className="w-[90px]">{item.policy_type}</TableCell>
-                                <TableCell className="w-[90px]">{item.due_date}</TableCell>
+                                <TableCell className="w-[90px]">{optionLabel(POLICY_TYPES,item.policy_type)}</TableCell>
+                                {/* <TableCell className="w-[90px]">{item.due_date}</TableCell> */}
+                                <TableCell className="w-[90px]">{format(parseISO(item.due_date), 'dd/MM/yyyy')}</TableCell>
                                 <TableCell className="w-[90px]">{item.due_cover}</TableCell>
-                                <TableCell className="w-[90px]">{item.days_left}</TableCell>
-                                <TableCell className="w-[90px]">{item.status}</TableCell>
+                                <TableCell className={`w-[90px] ${item.days_left<=0?"text-red-500 font-semibold":"font-semibold"}`}>{item.days_left}</TableCell>
+                                <TableCell className="w-[90px]">{optionLabel(POLICY_STATUSES, item.status)}</TableCell>
                             </TableRow>
                         ))}
                     </TableBody>
