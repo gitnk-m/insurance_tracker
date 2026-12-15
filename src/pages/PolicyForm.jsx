@@ -60,11 +60,11 @@ export default function PolicyForm(){
 
     const formSubmit = async(e) =>{
         e.preventDefault();
-        setSaving(true)
         const payload = buildPayload(policyFields);
         const errs = validate(payload);
         setErrors(errs);
         if (Object.keys(errs).length > 0) return;
+        setSaving(true)
         try {
             const { error } = await supabase.from('policies').insert(payload);
             if (error) {
