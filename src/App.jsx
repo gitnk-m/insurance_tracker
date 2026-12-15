@@ -10,7 +10,7 @@ import Settings from './pages/Settings'
 import Dashboard from './pages/Dashboard'
 import PolicyForm from './pages/PolicyForm'
 import Spinner from './components/Loading'
-import { DEFAULT_PRESET } from './config/followUpPresets'
+
 
 function App() {
   return (

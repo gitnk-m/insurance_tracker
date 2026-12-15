@@ -8,7 +8,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { useEffect, useState } from "react";
+import { DEFAULT_PRESET, FOLLOW_UP_PRESETS } from "@/config/followUpPresets";
+import { useSearchParams } from "react-router-dom";
 
 export const AddPolicy = () =>{
     return(
@@ -22,32 +23,23 @@ export const AddPolicy = () =>{
 }
 
 // Tab Selector
-import { DEFAULT_PRESET, FOLLOW_UP_PRESETS, getPreset } from "@/config/followUpPresets";
-import { useSearchParams } from "react-router-dom";
 export const FollowUpTabsSelector = () =>{
     const [searchParams, setSearchParams] = useSearchParams();
     const presetKey = searchParams.get("preset") ?? DEFAULT_PRESET;
-    const preset = getPreset(presetKey) ?? getPreset(DEFAULT_PRESET);
-    
-    const [selectedTab, setSelectedTab] = useState(DEFAULT_PRESET)
-    useEffect(()=>{
-        setSearchParams({preset : selectedTab})
-    },[selectedTab])
 
     return(
         <Select 
-            id = "selectedTab"
-            items={FOLLOW_UP_PRESETS}
-            value={selectedTab}
-            onValueChange={(value)=>setSelectedTab(value)}
-            className="w-[300px]">
+            items={FOLLOW_UP_PRESETS.map((p)=>({ value: p.key, label: p.label}))}
+            value={presetKey}
+            onValueChange={(value)=>setSearchParams({preset : value})}
+            >
             <SelectTrigger className="w-[250px]  bg-emerald-200">
                 <SelectValue />
             </SelectTrigger>
             <SelectContent>
                 <SelectGroup>
                 {FOLLOW_UP_PRESETS.map((item) => (
-                    <SelectItem key={item.key} value={item.label}>
+                    <SelectItem key={item.key} value={item.key}>
                     {item.label}
                     </SelectItem>
                 ))}

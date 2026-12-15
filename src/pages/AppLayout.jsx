@@ -6,7 +6,7 @@ import { DEFAULT_PRESET } from "@/config/followUpPresets";
 
 const NAV_ITEMS = [
     {to:"/", label:"Dashboard", end:true},
-    {to:`/follow-ups?preset=${JSON.stringify(DEFAULT_PRESET)}`, label:"Follow Ups"},
+    {to:"/follow-ups", label:"Follow Ups"},
     {to:"/policies", label:"Policies"},
     {to:"/import", label:"Import"},
     {to:"/settings", label:"Settings"}

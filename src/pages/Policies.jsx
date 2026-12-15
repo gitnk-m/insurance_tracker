@@ -1,5 +1,5 @@
 import Spinner from "@/components/Loading";
-import { AddPolicy } from "@/components/NavButtons";
+import { AddPolicy } from "@/components/TopBarActions";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { optionLabel, POLICY_STATUSES, POLICY_TYPES } from "@/config/policyFields";
 import { supabase } from "@/lib/supabaseClient";
