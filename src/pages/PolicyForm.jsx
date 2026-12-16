@@ -90,10 +90,6 @@ export default function PolicyForm(){
         policyFields.policy_type
     ])
 
-    useEffect(()=>{
-        console.log(errors)
-    },[errors])
-
     return(
         <div className="h-full w-full flex flex-col items-center justify-start px-2">      
             <form 

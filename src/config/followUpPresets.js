@@ -33,6 +33,7 @@ export const FOLLOW_UP_PRESETS = [
   },
 ];
 
+// export const DEFAULT_PRESET = 'next-7-days';
 export const DEFAULT_PRESET = 'next-7-days';
 
 export const getPreset = (key) => FOLLOW_UP_PRESETS.find((p) => p.key === key);

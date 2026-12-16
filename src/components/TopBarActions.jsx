@@ -8,7 +8,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { DEFAULT_PRESET, FOLLOW_UP_PRESETS } from "@/config/followUpPresets";
+import { DEFAULT_PRESET, FOLLOW_UP_PRESETS, getPreset } from "@/config/followUpPresets";
 import { useSearchParams } from "react-router-dom";
 
 export const AddPolicy = () =>{
@@ -25,7 +25,7 @@ export const AddPolicy = () =>{
 // Tab Selector
 export const FollowUpTabsSelector = () =>{
     const [searchParams, setSearchParams] = useSearchParams();
-    const presetKey = searchParams.get("preset") ?? DEFAULT_PRESET;
+    const presetKey = getPreset(searchParams.get('preset'))?.key ?? DEFAULT_PRESET; 
 
     return(
         <Select 
